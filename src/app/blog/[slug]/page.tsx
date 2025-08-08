@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generateBlogPostMetadata({
     title: post.title,
     description: post.excerpt || post.title,
-    slug: post.slug,
+    slug: post.slug.current,
     publishedAt: post.publishedAt,
     modifiedAt: post.updatedAt || post.publishedAt,
     author: post.author?.name || 'Unknown',

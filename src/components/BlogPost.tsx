@@ -51,7 +51,7 @@ export function BlogPost({ post }: Props) {
   }
 
   // コンテンツをレンダリング（SanityのPortableTextまたはMarkdownに対応）
-  const renderContent = (content: any) => {
+  const renderContent = (content: unknown) => {
     // contentがnullまたはundefinedの場合
     if (!content) {
       return <p className="text-gray-600">コンテンツが利用できません。</p>
@@ -100,7 +100,7 @@ export function BlogPost({ post }: Props) {
         if (block._type === 'block') {
           return (
             <div key={index} className="mb-4 leading-relaxed">
-              {block.children?.map((child: any, childIndex: number) => (
+              {block.children?.map((child: {text: string}, childIndex: number) => (
                 <span key={childIndex}>{child.text}</span>
               ))}
             </div>
